@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import {
   Shield,
@@ -20,11 +20,11 @@ import logoImg from "@/components/deep-eye/logo.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AI Assisted Web Vulnerability Scanner" },
+      { title: "AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:
-          "AI Assisted Web Vulnerability Scanner — an AI-powered penetration testing platform with 25+ vulnerability modules, real-time recon, and automated reporting.",
+          "AI-WEB_VULN_SCAN — an AI-powered penetration testing platform with 25+ vulnerability modules, real-time recon, and automated reporting.",
       },
     ],
   }),
@@ -198,10 +198,10 @@ function LandingPage() {
       <nav className="relative z-30 flex items-center justify-between px-6 md:px-12 py-5 border-b border-white/5 backdrop-blur-sm">
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 overflow-hidden rounded-lg border border-emerald/20 shrink-0">
-            <img src={logoImg} alt="AI Vuln Scanner" className="h-full w-full object-cover" />
+            <img src={logoImg} alt="AI-WEB_VULN_SCAN" className="h-full w-full object-cover" />
           </div>
           <span className="font-mono text-base font-bold tracking-tight" style={{ color: "var(--emerald)" }}>
-            AI·VULN·SCAN
+            AI-WEB_VULN_SCAN
           </span>
           <span className="hidden md:inline font-mono text-[10px] text-muted-foreground border border-border/40 px-2 py-0.5 rounded-full">
             v1.3.0
@@ -508,7 +508,7 @@ function LandingPage() {
           }}
         >
           <div className="h-16 w-16 mx-auto mb-6 overflow-hidden rounded-2xl border border-emerald/20">
-            <img src={logoImg} alt="AI Vuln Scanner" className="h-full w-full object-cover" />
+            <img src={logoImg} alt="AI-WEB_VULN_SCAN" className="h-full w-full object-cover" />
           </div>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-4">
             Ready to{" "}
@@ -549,7 +549,7 @@ function LandingPage() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-mono text-sm text-muted-foreground">
             <span style={{ color: "var(--emerald)" }}>●</span>
-            AI Assisted Web Vulnerability Scanner · v1.3.0 · AI-Assisted Security Platform
+            AI-WEB_VULN_SCAN · v1.3.0 · AI-Assisted Security Platform
           </div>
           <div className="flex items-center gap-6 text-xs text-muted-foreground/60">
             <span>Intelligent · Automated · Secure</span>

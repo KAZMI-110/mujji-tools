@@ -1,4 +1,4 @@
-"""
+﻿"""
 Advanced Payload Obfuscation Module
 Generates obfuscated payloads to bypass security controls
 """

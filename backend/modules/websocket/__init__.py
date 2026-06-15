@@ -1,4 +1,4 @@
-"""
+﻿"""
 WebSocket Security Testing Module
 """
 

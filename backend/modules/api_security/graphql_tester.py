@@ -1,4 +1,4 @@
-"""
+﻿"""
 GraphQL Security Testing Module
 Tests GraphQL endpoints for specific vulnerabilities
 """

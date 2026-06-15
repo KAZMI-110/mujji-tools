@@ -1,4 +1,4 @@
-"""
+﻿"""
 File Upload Vulnerability Tester
 Tests for unrestricted file upload, path traversal via filenames, and file type bypass.
 """

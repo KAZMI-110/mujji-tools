@@ -1,4 +1,4 @@
-"""
+﻿"""
 Collaborative Scanning Module
 """
 

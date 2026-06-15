@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
+﻿import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/deep-eye/app-sidebar";
 import { AiStatusBar } from "@/components/deep-eye/ai-status-bar";
@@ -25,11 +25,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Assisted Web Vulnerability Scanner" },
+      { title: "AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:
-          "AI Assisted Web Vulnerability Scanner — an AI-driven vulnerability scanner with 45+ attack modules, OSINT recon, and real-time SOC dashboard.",
+          "AI-WEB_VULN_SCAN — an AI-driven vulnerability scanner with 45+ attack modules, OSINT recon, and real-time SOC dashboard.",
       },
     ],
     links: [{ rel: "stylesheet", href: appCss }],

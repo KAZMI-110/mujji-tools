@@ -1,6 +1,6 @@
-# Running Instructions — VulneraX Deep Eye
+﻿# Running Instructions — VulneraX AI-WEB_VULN_SCAN
 
-Follow these steps to set up and run the VulneraX Deep Eye dashboard and scanning engine on your local machine.
+Follow these steps to set up and run the VulneraX AI-WEB_VULN_SCAN dashboard and scanning engine on your local machine.
 
 ## 1. Prerequisites
 

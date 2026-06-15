@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -28,7 +28,7 @@ export function useRealScan(active: boolean = false) {
       ws = new WebSocket(`${protocol}//${host}/ws/scan-status`);
 
       ws.onopen = () => {
-        console.log("Deep Eye Engine Link: [OK]");
+        console.log("AI-WEB_VULN_SCAN Engine Link: [OK]");
       };
 
       ws.onmessage = (event) => {

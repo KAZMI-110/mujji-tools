@@ -1,4 +1,4 @@
-export const VULN_MODULES = [
+﻿export const VULN_MODULES = [
   "SQL Injection",
   "XSS (Reflected)",
   "XSS (Stored)",

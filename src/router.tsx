@@ -1,4 +1,4 @@
-import { createRouter, useRouter } from "@tanstack/react-router";
+﻿import { createRouter, useRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { queryClient } from "./lib/query-client";
 

@@ -1,4 +1,4 @@
-export interface Finding {
+﻿export interface Finding {
   id: string;
   scan_id?: string;
   title: string;

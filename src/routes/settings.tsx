@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Mail, MessageSquare, Hash, Bell, CheckCircle2, Loader2, Save } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,7 @@ import {
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Alerts & Collaboration — AI Assisted Web Vulnerability Scanner" },
+      { title: "Alerts & Collaboration — AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:
@@ -97,7 +97,7 @@ function Settings() {
 
     // 1. Trigger Browser Notification (OS Level)
     if ("Notification" in window && Notification.permission === "granted") {
-      new Notification("VulneraX Deep Eye", {
+      new Notification("VulneraX AI-WEB_VULN_SCAN", {
         body: `Test alert dispatched! Threshold: ${sevLabel} · ${alertRules.filter(Boolean).length} rules active.`,
         icon: "/favicon.ico", // Attempt to use app icon
       });

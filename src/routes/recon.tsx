@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
 import { Globe, Server, Network, Search, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { ReconData } from "@/lib/types";
 export const Route = createFileRoute("/recon")({
   head: () => ({
     meta: [
-      { title: "Advanced Recon (OSINT) — AI Assisted Web Vulnerability Scanner" },
+      { title: "Advanced Recon (OSINT) — AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:

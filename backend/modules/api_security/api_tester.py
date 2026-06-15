@@ -1,4 +1,4 @@
-"""
+﻿"""
 API Security Testing Module
 Tests REST APIs, GraphQL, and other API endpoints for security vulnerabilities
 """

@@ -1,4 +1,4 @@
-# Deep Eye Frontend — Performance Analysis & Solutions
+﻿# AI-WEB_VULN_SCAN Frontend — Performance Analysis & Solutions
 
 ## 📊 Executive Summary
 

@@ -1,4 +1,4 @@
-from mistralai import Mistral
+﻿from mistralai import Mistral
 from typing import Dict
 from utils.logger import get_logger
 

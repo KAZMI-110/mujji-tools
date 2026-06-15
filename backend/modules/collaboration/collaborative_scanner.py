@@ -1,4 +1,4 @@
-"""
+﻿"""
 Collaborative Scanning Module
 Enables team collaboration and distributed scanning
 """

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Enhanced Reporting Module
 """
 

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Play, Square, Pause, Sparkles, Globe } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import { createScan, terminateScan } from "@/lib/api";
 export const Route = createFileRoute("/new-scan")({
   head: () => ({
     meta: [
-      { title: "New Scan — AI Assisted Web Vulnerability Scanner" },
+      { title: "New Scan — AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
@@ -8,10 +8,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/plugins")({
   head: () => ({
     meta: [
-      { title: "Plugin Manager — AI Assisted Web Vulnerability Scanner" },
+      { title: "Plugin Manager — AI-WEB_VULN_SCAN" },
       {
         name: "description",
-        content: "Extend the AI Assisted Web Vulnerability Scanner with a marketplace of community and custom-built attack plugins.",
+        content: "Extend the AI-WEB_VULN_SCAN with a marketplace of community and custom-built attack plugins.",
       },
     ],
   }),

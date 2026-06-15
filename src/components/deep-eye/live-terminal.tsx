@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+﻿import { useEffect, useRef } from "react";
 import type { LogLine } from "@/hooks/use-real-scan";
 
 const levelColor: Record<LogLine["level"], string> = {

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SEVERITIES, severityColor } from "@/lib/mock-data";
 import {
@@ -16,7 +16,7 @@ import type { Finding } from "@/lib/types";
 export const Route = createFileRoute("/vulnerabilities")({
   head: () => ({
     meta: [
-      { title: "Vulnerability Modules — AI Assisted Web Vulnerability Scanner" },
+      { title: "Vulnerability Modules — AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:
@@ -122,7 +122,7 @@ function Vulns() {
         module: f.module || f.type || "Unknown",
         cwe: f.cwe || "",
         confidence: f.confidence || 85,
-        ai: f.ai || "Deep Eye",
+        ai: f.ai || "AI-WEB_VULN_SCAN",
       }));
     }
     return [];

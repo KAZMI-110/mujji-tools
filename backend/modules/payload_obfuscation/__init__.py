@@ -1,4 +1,4 @@
-"""
+﻿"""
 Payload Obfuscation Module
 """
 

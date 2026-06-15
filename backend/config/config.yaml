@@ -1,4 +1,4 @@
-# Deep Eye Configuration File
+﻿# AI-WEB_VULN_SCAN Configuration File
 # Copy this file to config.yaml and update with your settings
 
 # AI Provider Settings
@@ -273,7 +273,7 @@ reporting:
 
   # Branding
   branding:
-    company_name: "Deep Eye Security"
+    company_name: "AI-WEB_VULN_SCAN Security"
     logo_path: "templates/logo.png"
     footer: "Confidential Security Assessment Report"
 
@@ -343,12 +343,12 @@ notifications:
     enabled: false
     webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
     channel: "#security-alerts" # Optional: override webhook channel
-    username: "Deep Eye Scanner" # Optional: custom bot name
+    username: "AI-WEB_VULN_SCAN Scanner" # Optional: custom bot name
     icon_emoji: ":shield:" # Optional: custom emoji
 
   # Discord Notifications
   discord:
     enabled: false
     webhook_url: "https://discord.com/api/webhooks/YOUR/WEBHOOK/URL"
-    username: "Deep Eye Scanner" # Optional: custom bot name
+    username: "AI-WEB_VULN_SCAN Scanner" # Optional: custom bot name
     avatar_url: "" # Optional: custom avatar URL

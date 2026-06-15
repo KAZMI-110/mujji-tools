@@ -1,4 +1,4 @@
-"""
+﻿"""
 WebSocket Security Testing Module
 Tests WebSocket connections for security vulnerabilities
 """

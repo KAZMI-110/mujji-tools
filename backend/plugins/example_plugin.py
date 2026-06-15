@@ -1,4 +1,4 @@
-"""
+﻿"""
 Example Custom Plugin
 Demonstrates how to create a custom vulnerability scanner plugin
 """
@@ -14,7 +14,7 @@ class ExamplePlugin(PluginBase):
     # Plugin metadata
     name = "Example Security Header Checker"
     version = "1.0.0"
-    author = "Deep Eye Team"
+    author = "AI-WEB_VULN_SCAN Team"
     description = "Checks for custom security headers (example plugin)"
     
     def scan(self, url: str, context: Dict) -> List[Dict]:

@@ -1,6 +1,6 @@
-"""
-VulneraX / Deep Eye — FastAPI Backend
-Bridges the React frontend dashboard with the Deep Eye scanning engine.
+﻿"""
+VulneraX / AI-WEB_VULN_SCAN — FastAPI Backend
+Bridges the React frontend dashboard with the AI-WEB_VULN_SCAN scanning engine.
 """
 
 import os
@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 # ---------------------------------------------------------------------------
-# Deep Eye engine import — the engine lives in the same directory
+# AI-WEB_VULN_SCAN engine import — the engine lives in the same directory
 # ---------------------------------------------------------------------------
 _backend_dir = os.path.dirname(os.path.abspath(__file__))
 if _backend_dir not in sys.path:
@@ -32,7 +32,7 @@ try:
 
     ENGINE_AVAILABLE = True
 except ImportError as exc:
-    logging.error(f"CRITICAL: Deep Eye engine modules not found! {exc}")
+    logging.error(f"CRITICAL: AI-WEB_VULN_SCAN engine modules not found! {exc}")
     ENGINE_AVAILABLE = False
 
 logger = logging.getLogger("vulnerax")
@@ -78,7 +78,7 @@ class ScanStore:
     #                 "title": random.choice(["SQL Injection", "XSS", "IDOR", "Broken Auth", "CORS Misconfig"]),
     #                 "endpoint": "/api/v1/user",
     #                 "severity": random.choice(["Critical", "High", "Medium", "Low"]),
-    #                 "module": "API Security", "cwe": "CWE-89", "confidence": 90, "ai": "Deep Eye"
+    #                 "module": "API Security", "cwe": "CWE-89", "confidence": 90, "ai": "AI-WEB_VULN_SCAN"
     #             })
 
     # -- mutations ----------------------------------------------------------
@@ -112,7 +112,7 @@ class ScanStore:
                 "module": v.get("type", "Unknown"),
                 "cwe": v.get("cwe", ""),
                 "confidence": v.get("confidence", 85),
-                "ai": v.get("ai_provider", "Deep Eye"),
+                "ai": v.get("ai_provider", "AI-WEB_VULN_SCAN"),
             })
 
     # -- queries ------------------------------------------------------------
@@ -216,7 +216,7 @@ async def broadcast(data: dict):
 # Background scan runner
 # ---------------------------------------------------------------------------
 async def run_scan_task(scan_id: str):
-    """Execute a scan — uses the real Deep Eye engine or simulation fallback."""
+    """Execute a scan — uses the real AI-WEB_VULN_SCAN engine or simulation fallback."""
     scan = store.scans[scan_id]
     scan["status"] = "running"
     cfg = scan["config"]
@@ -239,7 +239,7 @@ async def run_scan_task(scan_id: str):
 
 
 async def _run_real_scan(scan_id: str, scan: dict, cfg: dict):
-    """Run a real scan via the Deep Eye engine in a thread."""
+    """Run a real scan via the AI-WEB_VULN_SCAN engine in a thread."""
     config_path = os.path.join(_backend_dir, "config", "config.yaml")
     if not os.path.exists(config_path):
         config_path = os.path.join(_backend_dir, "config", "config.example.yaml")
@@ -374,7 +374,7 @@ async def _run_real_scan(scan_id: str, scan: dict, cfg: dict):
 # ---------------------------------------------------------------------------
 # FastAPI application
 # ---------------------------------------------------------------------------
-app = FastAPI(title="VulneraX Deep Eye API")
+app = FastAPI(title="VulneraX AI-WEB_VULN_SCAN API")
 
 @app.get("/api/ai-status")
 async def get_ai_status():

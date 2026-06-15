@@ -1,6 +1,6 @@
-# Deep Eye - AI-Driven Security Operations Center
+﻿# AI-WEB_VULN_SCAN - AI-Driven Security Operations Center
 
-Deep Eye is a production-grade, AI-driven penetration testing and security operations dashboard. It features a React-based frontend built with Vite and TanStack, and a fast, concurrent Python backend powered by FastAPI.
+AI-WEB_VULN_SCAN is a production-grade, AI-driven penetration testing and security operations dashboard. It features a React-based frontend built with Vite and TanStack, and a fast, concurrent Python backend powered by FastAPI.
 
 ## Project Structure
 

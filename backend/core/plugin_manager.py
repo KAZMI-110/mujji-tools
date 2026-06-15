@@ -1,4 +1,4 @@
-"""
+﻿"""
 Plugin Manager
 Manages custom vulnerability scanner plugins
 """

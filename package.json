@@ -1,5 +1,5 @@
-{
-  "name": "vulnerax-deep-eye",
+﻿{
+  "name": "ai-web-vuln-scan",
   "private": true,
   "sideEffects": false,
   "type": "module",

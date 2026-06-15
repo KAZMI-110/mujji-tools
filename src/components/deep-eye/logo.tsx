@@ -1,4 +1,4 @@
-import logoImg from "./logo.jpg";
+﻿import logoImg from "./logo.jpg";
 
 export function DeepEyeLogo({ className = "" }: { className?: string }) {
   return (
@@ -6,7 +6,7 @@ export function DeepEyeLogo({ className = "" }: { className?: string }) {
       <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-emerald/20 bg-background/50 shrink-0">
         <img
           src={logoImg}
-          alt="Deep Eye Logo"
+          alt="AI-WEB_VULN_SCAN Logo"
           className="h-full w-full object-cover scale-[1.05]"
         />
       </div>

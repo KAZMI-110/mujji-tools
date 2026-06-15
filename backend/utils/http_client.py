@@ -1,4 +1,4 @@
-"""
+﻿"""
 HTTP Client for making requests
 """
 

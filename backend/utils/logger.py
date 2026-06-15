@@ -1,5 +1,5 @@
-"""
-Logging utility for Deep Eye
+﻿"""
+Logging utility for AI-WEB_VULN_SCAN
 """
 
 import logging

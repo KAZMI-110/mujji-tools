@@ -1,4 +1,4 @@
-"""
+﻿"""
 AI Payload Generator
 Generates intelligent, context-aware payloads using AI providers
 """

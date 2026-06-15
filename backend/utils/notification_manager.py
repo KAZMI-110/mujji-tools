@@ -1,4 +1,4 @@
-"""
+﻿"""
 Notification Manager
 Sends notifications via Email, Slack, and Discord
 """
@@ -140,7 +140,7 @@ class NotificationManager:
             
             # Create message
             msg = MIMEMultipart('alternative')
-            msg['Subject'] = f"Deep Eye: {data['title']} - {data['target']}"
+            msg['Subject'] = f"AI-WEB_VULN_SCAN: {data['title']} - {data['target']}"
             msg['From'] = from_addr
             msg['To'] = ', '.join(to_addrs)
             
@@ -287,7 +287,7 @@ class NotificationManager:
                     {"name": "🔵 Low", "value": str(data['low']), "inline": True}
                 ],
                 "timestamp": datetime.now().isoformat(),
-                "footer": {"text": "Deep Eye Scanner"}
+                "footer": {"text": "AI-WEB_VULN_SCAN Scanner"}
             }
             
             message = {"embeds": [embed]}
@@ -322,7 +322,7 @@ class NotificationManager:
                     {"name": "Evidence", "value": f"```{data['evidence'][:1000]}```", "inline": False}
                 ],
                 "timestamp": data['timestamp'],
-                "footer": {"text": "Deep Eye Scanner - Immediate Alert"}
+                "footer": {"text": "AI-WEB_VULN_SCAN Scanner - Immediate Alert"}
             }
             
             message = {"embeds": [embed]}
@@ -358,7 +358,7 @@ class NotificationManager:
         <body>
             <div class="container">
                 <div class="header">
-                    <h1>Deep Eye Scan Report</h1>
+                    <h1>AI-WEB_VULN_SCAN Scan Report</h1>
                     <p>{data['title']}</p>
                 </div>
                 <div class="content">
@@ -375,7 +375,7 @@ class NotificationManager:
                     <div class="stat low">Low: {data['low']}</div>
                     
                     <p style="margin-top: 20px; font-size: 12px; color: #7f8c8d;">
-                        This is an automated notification from Deep Eye Scanner.
+                        This is an automated notification from AI-WEB_VULN_SCAN Scanner.
                     </p>
                 </div>
             </div>

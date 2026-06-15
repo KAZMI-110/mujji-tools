@@ -1,4 +1,4 @@
-// Real API client for Deep Eye SOC
+﻿// Real API client for AI-WEB_VULN_SCAN SOC
 // Connected via Vite proxy in vite.config.ts
 
 export async function fetchStats() {

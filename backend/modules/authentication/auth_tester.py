@@ -1,4 +1,4 @@
-"""
+﻿"""
 Authentication Testing Module
 Comprehensive authentication and session management testing
 """

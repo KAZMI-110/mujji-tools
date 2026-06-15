@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from "react";
+﻿import { useMemo, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Activity,
@@ -45,7 +45,7 @@ import landingBg from "@/components/deep-eye/landing-bg.png";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — AI Assisted Web Vulnerability Scanner" },
+      { title: "Dashboard — AI-WEB_VULN_SCAN" },
       {
         name: "description",
         content:

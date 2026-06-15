@@ -1,4 +1,4 @@
-"""
+﻿"""
 AI Provider Manager
 Manages multiple AI providers with dynamic switching
 """
