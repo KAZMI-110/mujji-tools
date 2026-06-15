@@ -8,10 +8,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/plugins")({
   head: () => ({
     meta: [
-      { title: "Plugin Manager — Deep Eye" },
+      { title: "Plugin Manager — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
-        content: "Extend Deep Eye with a marketplace of community and custom-built attack plugins.",
+        content: "Extend the AI Assisted Web Vulnerability Scanner with a marketplace of community and custom-built attack plugins.",
       },
     ],
   }),

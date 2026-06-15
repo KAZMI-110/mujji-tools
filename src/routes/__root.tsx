@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/deep-eye/app-sidebar";
 import { AiStatusBar } from "@/components/deep-eye/ai-status-bar";
@@ -12,7 +12,7 @@ function NotFoundComponent() {
       <div className="card-elevated rounded-xl p-10 text-center max-w-md">
         <h1 className="font-mono text-6xl text-emerald">404</h1>
         <p className="mt-3 text-muted-foreground">signal lost · target not in scope</p>
-        <Link to="/" className="mt-6 inline-block text-sm text-emerald hover:underline">
+        <Link to="/dashboard" className="mt-6 inline-block text-sm text-emerald hover:underline">
           ← return to dashboard
         </Link>
       </div>
@@ -25,11 +25,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Deep Eye — AI Security Operations Center" },
+      { title: "AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:
-          "Deep Eye is an AI-driven vulnerability scanner with 45+ attack modules, OSINT recon, and real-time SOC dashboard.",
+          "AI Assisted Web Vulnerability Scanner — an AI-driven vulnerability scanner with 45+ attack modules, OSINT recon, and real-time SOC dashboard.",
       },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
@@ -59,13 +59,15 @@ import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 
 function RootComponent() {
+  const path = useRouterState({ select: (r) => r.location.pathname });
+  const isLanding = path === "/";
+
   const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (!target.closest("button") && !target.closest("a")) {
-        // Debounced dismiss — avoids firing during fast interactions
         if (dismissTimer.current) clearTimeout(dismissTimer.current);
         dismissTimer.current = setTimeout(() => toast.dismiss(), 150);
       }
@@ -77,6 +79,16 @@ function RootComponent() {
     };
   }, []);
 
+  // Landing page renders full-screen without sidebar
+  if (isLanding) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+        <Toaster />
+      </QueryClientProvider>
+    );
+  }
+
   return (
     <SidebarProvider>
       <QueryClientProvider client={queryClient}>
@@ -87,7 +99,7 @@ function RootComponent() {
               <SidebarTrigger className="text-muted-foreground hover:text-emerald" />
               <div className="hidden md:flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
                 <span className="text-emerald">●</span> SOC // operator:{" "}
-                <span className="text-foreground">root@deep-eye</span>
+                <span className="text-foreground">root@ai-vuln-scanner</span>
               </div>
               <div className="ml-auto">
                 <AiStatusBar />

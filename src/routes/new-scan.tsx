@@ -17,7 +17,7 @@ import { createScan, terminateScan } from "@/lib/api";
 export const Route = createFileRoute("/new-scan")({
   head: () => ({
     meta: [
-      { title: "New Scan — Deep Eye" },
+      { title: "New Scan — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:

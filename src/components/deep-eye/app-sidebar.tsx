@@ -15,7 +15,7 @@ import {
 import { DeepEyeLogo } from "./logo";
 
 const items = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "New Scan", url: "/new-scan", icon: Radar },
   { title: "Advanced Recon", url: "/recon", icon: Search },
   { title: "Vulnerabilities", url: "/vulnerabilities", icon: ShieldAlert },

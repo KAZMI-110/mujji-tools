@@ -16,7 +16,7 @@ import type { Finding } from "@/lib/types";
 export const Route = createFileRoute("/vulnerabilities")({
   head: () => ({
     meta: [
-      { title: "Vulnerability Modules — Deep Eye" },
+      { title: "Vulnerability Modules — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:

@@ -18,7 +18,7 @@ import {
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Alerts & Collaboration — Deep Eye" },
+      { title: "Alerts & Collaboration — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:

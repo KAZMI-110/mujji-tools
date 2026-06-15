@@ -8,7 +8,7 @@ import { ReconData } from "@/lib/types";
 export const Route = createFileRoute("/recon")({
   head: () => ({
     meta: [
-      { title: "Advanced Recon (OSINT) — Deep Eye" },
+      { title: "Advanced Recon (OSINT) — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:

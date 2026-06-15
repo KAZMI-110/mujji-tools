@@ -22,7 +22,7 @@ import type { Finding, SeverityDist } from "@/lib/types";
 export const Route = createFileRoute("/reports")({
   head: () => ({
     meta: [
-      { title: "Reports — Deep Eye" },
+      { title: "Reports — AI Assisted Web Vulnerability Scanner" },
       {
         name: "description",
         content:
@@ -243,6 +243,303 @@ function generateHTMLReport(content: HTMLReportContent) {
   `.trim();
 }
 
+// ─── Colour palette (RGB tuples) ────────────────────────────────────────────
+const PDF_COLORS = {
+  pageBg:      [10,  14,  26]  as [number, number, number],
+  headerBg:    [13,  20,  40]  as [number, number, number],
+  accent:      [16, 185, 129]  as [number, number, number],   // emerald
+  accentDark:  [ 5,  90,  60]  as [number, number, number],
+  cyan:        [ 6, 182, 212]  as [number, number, number],
+  textPrimary: [230, 237, 243] as [number, number, number],
+  textMuted:   [125, 137, 156] as [number, number, number],
+  cardBg:      [ 17,  24,  39] as [number, number, number],
+  border:      [ 31,  41,  55] as [number, number, number],
+  critical:    [248,  81,  73] as [number, number, number],
+  high:        [255, 123, 114] as [number, number, number],
+  medium:      [251, 191,  36] as [number, number, number],
+  low:         [ 52, 211, 153] as [number, number, number],
+  info:        [ 96, 165, 250] as [number, number, number],
+};
+
+function sevColor(sev: string): [number, number, number] {
+  switch ((sev || "").toLowerCase()) {
+    case "critical": return PDF_COLORS.critical;
+    case "high":     return PDF_COLORS.high;
+    case "medium":   return PDF_COLORS.medium;
+    case "low":      return PDF_COLORS.low;
+    default:         return PDF_COLORS.info;
+  }
+}
+
+function generatePDFReport(report: ReportItem, findings: Finding[]) {
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const margin = 14;
+  const contentW = W - margin * 2;
+  const counts = getSeverityCounts(findings);
+  const riskScore = calculateRiskScore(findings);
+  const generatedAt = new Date().toLocaleString();
+
+  // ── helper: fill entire page background ──────────────────────────────────
+  const fillPageBg = () => {
+    doc.setFillColor(...PDF_COLORS.pageBg);
+    doc.rect(0, 0, W, H, "F");
+  };
+
+  // ── helper: draw a rounded rect ──────────────────────────────────────────
+  const roundRect = (
+    x: number, y: number, w: number, h: number,
+    r: number, fill: [number, number, number], stroke?: [number, number, number]
+  ) => {
+    doc.setFillColor(...fill);
+    if (stroke) doc.setDrawColor(...stroke); else doc.setDrawColor(...fill);
+    doc.roundedRect(x, y, w, h, r, r, stroke ? "FD" : "F");
+  };
+
+  // ── Page 1: Header ────────────────────────────────────────────────────────
+  fillPageBg();
+
+  // header band
+  doc.setFillColor(...PDF_COLORS.headerBg);
+  doc.rect(0, 0, W, 50, "F");
+
+  // emerald left accent stripe
+  doc.setFillColor(...PDF_COLORS.accent);
+  doc.rect(0, 0, 4, 50, "F");
+
+  // logo text
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(22);
+  doc.text("DEEP•EYE", margin + 2, 20);
+
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.text("AI Security Operations Center  ·  Vulnerability Intelligence Report", margin + 2, 28);
+
+  // right side: report metadata
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.setFontSize(8);
+  doc.text(`Report ID:`, W - margin - 60, 14);
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.setFont("helvetica", "bold");
+  doc.text(report.id, W - margin - 60 + 22, 14);
+
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.text(`Target:`, W - margin - 60, 22);
+  doc.setTextColor(...PDF_COLORS.textPrimary);
+  const targetDisplay = report.target.length > 22 ? report.target.slice(0, 20) + "…" : report.target;
+  doc.text(targetDisplay, W - margin - 60 + 16, 22);
+
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.text(`Date:`, W - margin - 60, 30);
+  doc.setTextColor(...PDF_COLORS.textPrimary);
+  doc.text(report.date, W - margin - 60 + 12, 30);
+
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.text(`Findings:`, W - margin - 60, 38);
+  doc.setTextColor(...PDF_COLORS.critical);
+  doc.setFont("helvetica", "bold");
+  doc.text(String(findings.length), W - margin - 60 + 20, 38);
+
+  // ── Section: EXECUTIVE SUMMARY ────────────────────────────────────────────
+  let cy = 60;
+
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("▸  EXECUTIVE SUMMARY", margin, cy);
+
+  // underline
+  doc.setDrawColor(...PDF_COLORS.accent);
+  doc.setLineWidth(0.4);
+  doc.line(margin, cy + 2, W - margin, cy + 2);
+  cy += 8;
+
+  // stat cards: Risk Score | OWASP | Coverage
+  const statW = (contentW - 8) / 3;
+  const statH = 22;
+  const stats = [
+    { label: "Risk Score", value: `${riskScore}/100`, color: riskScore > 70 ? PDF_COLORS.critical : PDF_COLORS.medium },
+    { label: "OWASP Cats Tested", value: calculateOWASPCoverage(findings), color: PDF_COLORS.cyan },
+    { label: "Attack Surface", value: calculateAttackSurface(findings), color: PDF_COLORS.low },
+  ];
+  stats.forEach((s, i) => {
+    const sx = margin + i * (statW + 4);
+    roundRect(sx, cy, statW, statH, 3, PDF_COLORS.cardBg, PDF_COLORS.border);
+    doc.setTextColor(...PDF_COLORS.textMuted);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    doc.text(s.label.toUpperCase(), sx + 4, cy + 7);
+    doc.setTextColor(...s.color);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(13);
+    doc.text(s.value, sx + 4, cy + 17);
+  });
+  cy += statH + 10;
+
+  // ── Section: SEVERITY DISTRIBUTION ───────────────────────────────────────
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("▸  SEVERITY DISTRIBUTION", margin, cy);
+  doc.setDrawColor(...PDF_COLORS.accent);
+  doc.line(margin, cy + 2, W - margin, cy + 2);
+  cy += 8;
+
+  const sevItems: { label: string; count: number; color: [number, number, number] }[] = [
+    { label: "CRITICAL", count: counts.critical, color: PDF_COLORS.critical },
+    { label: "HIGH",     count: counts.high,     color: PDF_COLORS.high     },
+    { label: "MEDIUM",   count: counts.medium,   color: PDF_COLORS.medium   },
+    { label: "LOW",      count: counts.low,       color: PDF_COLORS.low      },
+  ];
+  const maxCount = Math.max(...sevItems.map((s) => s.count), 1);
+  const barH = 9;
+  const barGap = 4;
+  const labelW = 22;
+  const countW = 10;
+  const availW = contentW - labelW - countW - 4;
+
+  sevItems.forEach((s) => {
+    const barW = (s.count / maxCount) * availW;
+    // label
+    doc.setTextColor(...s.color);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    doc.text(s.label, margin, cy + barH - 2);
+    // bar track
+    doc.setFillColor(...PDF_COLORS.border);
+    doc.roundedRect(margin + labelW, cy, availW, barH, 2, 2, "F");
+    // bar fill
+    if (barW > 0) {
+      doc.setFillColor(...s.color);
+      doc.roundedRect(margin + labelW, cy, barW, barH, 2, 2, "F");
+    }
+    // count badge
+    roundRect(margin + labelW + availW + 3, cy + 1, countW, barH - 2, 2,
+      [s.color[0] * 0.2, s.color[1] * 0.2, s.color[2] * 0.2] as [number, number, number]);
+    doc.setTextColor(...s.color);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    doc.text(String(s.count), margin + labelW + availW + 3 + countW / 2, cy + barH - 2.5,
+      { align: "center" });
+    cy += barH + barGap;
+  });
+  cy += 6;
+
+  // ── Section: FINDINGS TABLE ───────────────────────────────────────────────
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("▸  VULNERABILITY FINDINGS", margin, cy);
+  doc.setDrawColor(...PDF_COLORS.accent);
+  doc.line(margin, cy + 2, W - margin, cy + 2);
+  cy += 8;
+
+  // Table header
+  const colSev  = 22;
+  const colId   = 26;
+  const colCWE  = 22;
+  const colEP   = 40;
+  const colTitle = contentW - colSev - colId - colCWE - colEP;
+
+  const drawTableHeader = (y: number) => {
+    roundRect(margin, y, contentW, 7, 1.5, PDF_COLORS.cardBg);
+    doc.setTextColor(...PDF_COLORS.accent);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7);
+    let cx = margin + 2;
+    doc.text("SEVERITY",  cx, y + 5); cx += colSev;
+    doc.text("ID",        cx, y + 5); cx += colId;
+    doc.text("TITLE",     cx, y + 5); cx += colTitle;
+    doc.text("CWE",       cx, y + 5); cx += colCWE;
+    doc.text("ENDPOINT",  cx, y + 5);
+  };
+
+  drawTableHeader(cy);
+  cy += 9;
+
+  const rowH = 8;
+  const findings_to_render = findings.length > 0 ? findings : [
+    { id: "—", title: "No vulnerabilities detected", severity: "info", cwe: "—", endpoint: "—", scan_id: "", description: "" }
+  ] as Finding[];
+
+  findings_to_render.forEach((f, idx) => {
+    // new page if needed
+    if (cy + rowH > H - 18) {
+      // footer on current page
+      drawPageFooter(doc, W, H, margin, generatedAt);
+      doc.addPage();
+      fillPageBg();
+      cy = 14;
+      drawTableHeader(cy);
+      cy += 9;
+    }
+
+    // alternating row bg
+    if (idx % 2 === 0) {
+      doc.setFillColor(15, 22, 36);
+      doc.rect(margin, cy - 1, contentW, rowH, "F");
+    }
+
+    const color = sevColor(f.severity);
+    let cx = margin + 2;
+
+    // severity pill
+    const pillW = colSev - 3;
+    doc.setFillColor(color[0] * 0.15 + 5, color[1] * 0.15 + 5, color[2] * 0.15 + 5);
+    doc.roundedRect(cx - 1, cy, pillW, 5.5, 1.5, 1.5, "F");
+    doc.setTextColor(...color);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(6);
+    doc.text((f.severity || "info").toUpperCase(), cx + pillW / 2 - 1, cy + 4, { align: "center" });
+    cx += colSev;
+
+    // id
+    doc.setTextColor(...PDF_COLORS.cyan);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(6.5);
+    doc.text((f.id || "—").slice(0, 14), cx, cy + 4); cx += colId;
+
+    // title
+    doc.setTextColor(...PDF_COLORS.textPrimary);
+    const titleText = (f.title || "—").slice(0, 32);
+    doc.text(titleText, cx, cy + 4); cx += colTitle;
+
+    // CWE
+    doc.setTextColor(...PDF_COLORS.textMuted);
+    doc.text((f.cwe || "—").slice(0, 10), cx, cy + 4); cx += colCWE;
+
+    // endpoint
+    const ep = (f.endpoint || "—").slice(0, 22);
+    doc.setTextColor(...PDF_COLORS.textMuted);
+    doc.text(ep, cx, cy + 4);
+
+    cy += rowH;
+  });
+
+  // ── Footer ────────────────────────────────────────────────────────────────
+  drawPageFooter(doc, W, H, margin, generatedAt);
+
+  doc.save(`${report.id}_${report.target.replace(/\./g, "_")}.pdf`);
+}
+
+function drawPageFooter(doc: jsPDF, W: number, H: number, margin: number, generatedAt: string) {
+  doc.setFillColor(...PDF_COLORS.headerBg);
+  doc.rect(0, H - 12, W, 12, "F");
+  doc.setFillColor(...PDF_COLORS.accent);
+  doc.rect(0, H - 12, 4, 12, "F");
+  doc.setTextColor(...PDF_COLORS.textMuted);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7);
+  doc.text(`Generated by Deep Eye AI Security Operations Center  ·  ${generatedAt}`, margin + 2, H - 4);
+  doc.setTextColor(...PDF_COLORS.accent);
+  doc.text("CONFIDENTIAL", W - margin, H - 4, { align: "right" });
+}
+
 function generateReportBlob(report: ReportItem, format: string, findings: Finding[]) {
   const { content, text } = generateReportData(report, findings);
 
@@ -263,22 +560,8 @@ function downloadReport(report: ReportItem, format: string, allFindings: Finding
   const reportFindings = allFindings.filter((f) => f.scan_id === scanId);
 
   if (format === "PDF") {
-    const { content } = generateReportData(report, reportFindings);
-    const html = generateHTMLReport(content);
-    const printWindow = window.open("", "_blank");
-    if (printWindow) {
-      printWindow.document.write(html);
-      printWindow.document.close();
-      printWindow.focus();
-      // Allow styles to load before print dialog
-      setTimeout(() => {
-        printWindow.print();
-        printWindow.close();
-      }, 250);
-      toast.success(`Opening print dialog for ${report.id} PDF`);
-    } else {
-      toast.error("Please allow popups to generate PDF");
-    }
+    generatePDFReport(report, reportFindings);
+    toast.success(`Downloaded ${report.id} as PDF`);
     return;
   }
 

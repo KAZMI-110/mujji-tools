@@ -11,10 +11,10 @@ export function DeepEyeLogo({ className = "" }: { className?: string }) {
         />
       </div>
       <div className="leading-none group-data-[collapsible=icon]:hidden">
-        <div className="font-mono text-[15px] font-semibold tracking-tight text-emerald">
-          DEEP·EYE
+        <div className="font-mono text-[13px] font-semibold tracking-tight text-emerald leading-tight">
+          AI·VULN·SCAN
         </div>
-        <div className="font-mono text-[10px] text-muted-foreground">v1.3.0 // soc</div>
+        <div className="font-mono text-[10px] text-muted-foreground">v1.3.0 // ai-assisted</div>
       </div>
     </div>
   );
